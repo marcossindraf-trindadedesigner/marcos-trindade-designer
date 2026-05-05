@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notas numeradas</title>
+  <style>
+    :root {
+      --page-width: 100mm;
+      --page-height: 142mm;
+      --ink: #111111;
+      --paper: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Arial Narrow", Arial, sans-serif;
+      background: radial-gradient(circle at top, #fff6d8 0, #f2ecdf 38%, #e7dfd1 100%);
+      color: var(--ink);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(255, 251, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .toolbar strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .toolbar span {
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    .toolbar button {
+      border: 0;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #161616, #393939);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pages {
+      padding: 24px 0 40px;
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-width);
+      height: var(--page-height);
+      margin: 0 auto 18px;
+      background: var(--paper) url("./template.jpeg") center/cover no-repeat;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      break-after: page;
+    }
+
+    .badge {
+      position: absolute;
+      left: 68.6%;
+      top: 11.1%;
+      width: 22.2%;
+      height: 5.2%;
+      background: linear-gradient(180deg, #ffc928 0%, #f5b100 100%);
+      border: 2px solid #111;
+      border-radius: 10px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    .badge small {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1;
+      transform: translateY(-50%);
+    }
+
+    .badge strong {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-left: 14px;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .via {
+      position: absolute;
+      left: 68.9%;
+      top: 17.1%;
+      width: 21.6%;
+      height: 2.2%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid #111;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .pages {
+        padding: 0;
+      }
+
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>Notas prontas para impressao</strong>
+      <span>Sequencia de 001 a 1000, sempre em 2 vias: EMPRESA e CLIENTE.</span>
+    </div>
+    <button type="button" onclick="window.print()">Imprimir / Salvar em PDF</button>
+  </div>
+
+  <main class="pages" id="pages"></main>
+
+  <script>
+    const paginas = document.getElementById("pages");
+
+    function criarPagina(numero, via) {
+      const pagina = document.createElement("section");
+      pagina.className = "page";
+
+      const badge = document.createElement("div");
+      badge.className = "badge";
+      badge.innerHTML = `<small>No.</small><strong>${numero}</strong>`;
+
+      const viaTag = document.createElement("div");
+      viaTag.className = "via";
+      viaTag.textContent = `VIA: ${via}`;
+
+      pagina.append(badge, viaTag);
+      return pagina;
+    }
+
+    for (let i = 1; i <= 1000; i += 1) {
+      const numero = String(i).padStart(3, "0");
+      paginas.append(
+        criarPagina(numero, "EMPRESA"),
+        criarPagina(numero, "CLIENTE")
+      );
+    }
+  </script>
+</body>
+</html>

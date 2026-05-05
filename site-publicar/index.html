@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcos Trindade | Designer</title>
+  <meta name="description" content="Marcos Trindade cria identidades visuais, campanhas e interfaces com estética autoral, presença premium e direção visual forte.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0c12;
+      --bg-deep: #07090e;
+      --panel: rgba(12, 18, 27, 0.72);
+      --panel-solid: #101722;
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #f4f7fb;
+      --muted: #a5b2c2;
+      --muted-2: #76828e;
+      --blue: #023661;
+      --blue-soft: #0c4f86;
+      --orange: #db5227;
+      --orange-soft: rgba(219, 82, 39, 0.22);
+      --silver: #d8e0ea;
+      --glow: 0 24px 70px rgba(0, 0, 0, 0.42);
+      --radius-xl: 34px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --container: 1220px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(2, 54, 97, 0.42), transparent 34%),
+        radial-gradient(circle at 82% 14%, rgba(219, 82, 39, 0.24), transparent 28%),
+        linear-gradient(180deg, #05070b 0%, #090d14 42%, #0a0c12 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 82%);
+      pointer-events: none;
+      opacity: 0.18;
+      z-index: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 2000;
+      transform: translate(-50%, -50%);
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cursor-dot {
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(135deg, #ffffff, var(--orange));
+      box-shadow: 0 0 18px rgba(219, 82, 39, 0.4);
+    }
+
+    .cursor-ring {
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(216, 224, 234, 0.55);
+      backdrop-filter: blur(6px);
+    }
+
+    .cursor-ring.active {
+      width: 62px;
+      height: 62px;
+      border-color: rgba(219, 82, 39, 0.85);
+    }
+
+    .cursor-dot.active {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--container));
+      margin: 0 auto;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 1500;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue-soft), var(--orange));
+      box-shadow: 0 0 24px rgba(219, 82, 39, 0.4);
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 1200;
+      padding-top: 18px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(5, 9, 14, 0.72);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.24);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, rgba(2, 54, 97, 0.2), rgba(219, 82, 39, 0.2));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .brand-copy strong,
+    .brand-copy span {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .brand-copy strong {
+      font-family: "Sora", sans-serif;
+      font-size: 0.94rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover,
+    .nav-cta:focus-visible,
+    .button:focus-visible {
+      transform: translateY(-2px);
+    }
+
+    .nav-cta,
+    .button-primary {
+      background: linear-gradient(135deg, #f0713a, var(--orange));
+      color: #0b0e12;
+      box-shadow: 0 14px 28px rgba(219, 82, 39, 0.24);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    section {
+      padding: 84px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--silver);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7ca6d1, var(--orange));
+      box-shadow: 0 0 18px rgba(219, 82, 39, 0.4);
+    }
+
+    .hero {
+      min-height: calc(100vh - 94px);
+      display: flex;
+      align-items: center;
+      padding-top: 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 26px 0;
+    }
+
+    .hero-copy h1 {
+      margin-top: 24px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(3.2rem, 7vw, 6.2rem);
+      line-height: 0.93;
+      letter-spacing: -0.06em;
+      max-width: 10ch;
+    }
+
+    .hero-copy h1 span {
+      color: transparent;
+      background: linear-gradient(135deg, #ffffff 0%, #8db2d3 40%, #ff9a6f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      margin-top: 20px;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.82;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-proof {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 40px;
+    }
+
+    .proof-card,
+    .glass-panel,
+    .story-card,
+    .stat-card,
+    .section-panel,
+    .gallery-card,
+    .contact-panel,
+    .footer-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .proof-card {
+      padding: 18px;
+      border-radius: var(--radius-md);
+    }
+
+    .proof-card strong {
+      display: block;
+      font-family: "Sora", sans-serif;
+      font-size: 1.55rem;
+      margin-bottom: 7px;
+    }
+
+    .proof-card span {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.93rem;
+    }
+
+    .hero-visual {
+      display: grid;
+      grid-template-rows: 1.2fr 0.8fr;
+      gap: 18px;
+    }
+
+    .glass-panel {
+      border-radius: var(--radius-xl);
+      min-height: 470px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      background:
+        radial-gradient(circle at top right, rgba(219, 82, 39, 0.16), transparent 28%),
+        radial-gradient(circle at 14% 20%, rgba(2, 54, 97, 0.28), transparent 30%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+        #0b1017;
+      box-shadow: var(--glow);
+    }
+
+    .glass-copy {
+      padding: 24px 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .glass-copy small,
+    .stat-card small {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-2);
+      font-size: 0.74rem;
+    }
+
+    .glass-copy h2 {
+      margin-top: 18px;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.02;
+      max-width: 8ch;
+    }
+
+    .glass-copy p {
+      margin-top: 16px;
+      color: var(--muted);
+      line-height: 1.72;
+      max-width: 28ch;
+    }
+
+    .logo-showcase {
+      padding: 18px;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .logo-stage {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.34);
+      transform-style: preserve-3d;
+    }
+
+    .logo-stage img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .story-card,
+    .stat-card {
+      border-radius: 26px;
+      padding: 20px;
+      min-height: 200px;
+    }
+
+    .story-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.44;
+    }
+
+    .story-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 7, 12, 0.08), rgba(3, 7, 12, 0.84));
+    }
+
+    .story-content,
+    .stat-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-content strong,
+    .stat-content strong,
+    .section-head h2,
+    .gallery-copy h3,
+    .contact-panel h2 {
+      font-family: "Sora", sans-serif;
+    }
+
+    .story-content strong {
+      display: block;
+      margin-top: 88px;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .story-content p,
+    .stat-content p,
+    .section-head p,
+    .about-copy p,
+    .gallery-copy p,
+    .contact-panel p,
+    .footer-card span {
+      color: var(--muted);
+      line-height: 1.74;
+    }
+
+    .stat-card {
+      background:
+        radial-gradient(circle at top right, rgba(219, 82, 39, 0.18), transparent 28%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)),
+        #0c121b;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .stat-content strong {
+      display: block;
+      margin-top: 18px;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      margin-top: 16px;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 18px;
+    }
+
+    .section-panel {
+      border-radius: 28px;
+      padding: 26px;
+    }
+
+    .about-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .about-copy p + p {
+      margin-top: 16px;
+    }
+
+    .about-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-tile {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-tile strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem;
+    }
+
+    .mini-tile span {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.93rem;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .palette-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .palette-color {
+      aspect-ratio: 1 / 1;
+    }
+
+    .palette-card span {
+      display: block;
+      padding: 12px;
+      text-align: center;
+      color: var(--silver);
+      font-size: 0.84rem;
+      letter-spacing: 0.06em;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .plan-card {
+      border-radius: 28px;
+      padding: 24px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .plan-card h3 {
+      font-family: "Sora", sans-serif;
+      font-size: 1.22rem;
+      margin: 14px 0 10px;
+    }
+
+    .plan-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .plan-list span {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 0.94rem;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .plan-list span::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 14px rgba(219, 82, 39, 0.28);
+    }
+
+    .gallery-card {
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 320px;
+      display: grid;
+      grid-template-rows: minmax(220px, 1fr) auto;
+      transform-style: preserve-3d;
+    }
+
+    .gallery-card.large {
+      grid-column: span 6;
+      min-height: 520px;
+    }
+
+    .gallery-card.medium {
+      grid-column: span 3;
+      min-height: 520px;
+    }
+
+    .gallery-card.wide {
+      grid-column: span 4;
+      min-height: 420px;
+    }
+
+    .gallery-card .media {
+      position: relative;
+      overflow: hidden;
+      background: #0b1118;
+    }
+
+    .gallery-card .media img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .gallery-card:hover .media img {
+      transform: scale(1.04);
+    }
+
+    .gallery-card .media::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 50%;
+      background: linear-gradient(180deg, transparent, rgba(6, 10, 15, 0.34));
+    }
+
+    .gallery-copy {
+      padding: 18px 18px 22px;
+      background: rgba(10, 14, 20, 0.88);
+    }
+
+    .gallery-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--silver);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      margin-bottom: 10px;
+    }
+
+    .gallery-kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .gallery-copy h3 {
+      font-size: 1.14rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 18px;
+    }
+
+    .contact-panel {
+      border-radius: 28px;
+      padding: 28px;
+    }
+
+    .contact-panel h2 {
+      margin-top: 16px;
+      font-size: clamp(2.1rem, 4vw, 4rem);
+      line-height: 1.01;
+      letter-spacing: -0.05em;
+      max-width: 11ch;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 8px;
+      font-family: "Sora", sans-serif;
+      font-size: 1rem;
+    }
+
+    .footer-card {
+      margin-top: 20px;
+      border-radius: 26px;
+      padding: 22px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    [data-mouse] {
+      will-change: transform;
+      transition: transform 0.18s ease-out;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .hero-bottom,
+      .section-head,
+      .about-grid,
+      .contact-grid,
+      .glass-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-card.large,
+      .gallery-card.medium,
+      .gallery-card.wide {
+        grid-column: span 12;
+        min-height: 420px;
+      }
+
+      .hero-proof,
+      .palette-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        cursor: auto;
+      }
+
+      .cursor-dot,
+      .cursor-ring {
+        display: none;
+      }
+
+      .container {
+        width: min(calc(100% - 24px), var(--container));
+      }
+
+      .nav-wrap {
+        top: 8px;
+        padding-top: 12px;
+      }
+
+      nav {
+        border-radius: 28px;
+        padding: 14px 16px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        gap: 18px;
+        padding-bottom: 2px;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-proof,
+      .palette-grid,
+      .about-mini-grid,
+      .plans-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <div class="page-shell">
+    <div class="nav-wrap">
+      <div class="container">
+        <nav>
+          <a class="brand" href="#inicio" aria-label="Ir para o topo">
+            <div class="brand-mark">
+              <img src="./marcos-logo-white.jpeg" alt="Logomarca Marcos Trindade">
+            </div>
+            <div class="brand-copy">
+              <strong>Marcos Trindade</strong>
+              <span>Designer visual e branding</span>
+            </div>
+          </a>
+
+          <div class="nav-links">
+            <a href="#sobre">Sobre</a>
+            <a href="#identidade">Identidade</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#contato">Contato</a>
+          </div>
+
+          <a class="nav-cta interactive" href="https://wa.me/5598970203689" target="_blank" rel="noreferrer">Falar no WhatsApp</a>
+        </nav>
+      </div>
+    </div>
+
+    <main id="inicio">
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy reveal">
+              <div class="eyebrow">Identidade forte, presença real</div>
+              <h1>Eu crio design com <span>presença de marca</span> e direção visual de verdade.</h1>
+              <p class="hero-lead">
+                Meu trabalho mistura identidade visual, composição, atmosfera e acabamento para entregar peças que
+                chamam atenção, passam personalidade e deixam a marca mais memorável.
+              </p>
+
+              <div class="hero-actions">
+                <a class="button button-primary interactive" href="https://drive.google.com/drive/folders/17nvqgNFpp-AXTd_6rL9b5jMFayLMlvg2?usp=drive_link" target="_blank" rel="noreferrer">Ver meus serviços</a>
+                <a class="button button-secondary interactive" href="#portfolio">Ver trabalhos em destaque</a>
+              </div>
+
+              <div class="hero-proof">
+                <div class="proof-card reveal">
+                  <strong>Branding</strong>
+                  <span>Eu construo marcas com assinatura visual própria, coerente e memorável.</span>
+                </div>
+                <div class="proof-card reveal">
+                  <strong>Presença</strong>
+                  <span>Minha direção visual busca peso, personalidade e uma imagem mais confiante.</span>
+                </div>
+                <div class="proof-card reveal">
+                  <strong>Movimento</strong>
+                  <span>Eu gosto de colocar vida nas interfaces com movimento sutil e bem aplicado.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <article class="glass-panel reveal" data-mouse="26">
+                <div class="glass-copy">
+                  <div>
+                    <small>Meu universo visual</small>
+                    <h2>Minha marca aparece como extensão do meu próprio estilo.</h2>
+                    <p>
+                      Aqui eu apresento minha identidade com a iconografia do lobo, o metal escovado, o brilho quente
+                      e uma atmosfera mais noturna, intensa e sofisticada.
+                    </p>
+                  </div>
+                  <div class="palette-grid">
+                    <div class="palette-card">
+                      <div class="palette-color" style="background:#0A0C12"></div>
+                      <span>#0A0C12</span>
+                    </div>
+                    <div class="palette-card">
+                      <div class="palette-color" style="background:#023661"></div>
+                      <span>#023661</span>
+                    </div>
+                    <div class="palette-card">
+                      <div class="palette-color" style="background:#3F3A42"></div>
+                      <span>#3F3A42</span>
+                    </div>
+                    <div class="palette-card">
+                      <div class="palette-color" style="background:#76828E"></div>
+                      <span>#76828E</span>
+                    </div>
+                    <div class="palette-card">
+                      <div class="palette-color" style="background:#DB5227"></div>
+                      <span>#DB5227</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="logo-showcase">
+                  <div class="logo-stage" data-mouse="20">
+                    <img src="./marcos-logo-metal-name.jpeg" alt="Marca metálica Marcos Trindade">
+                  </div>
+                </div>
+              </article>
+
+              <div class="hero-bottom">
+                <article class="story-card reveal interactive" data-mouse="18">
+                  <img src="./marcos-photo-neon-close.jpeg" alt="Foto de Marcos Trindade com iluminação neon">
+                  <div class="story-content">
+                    <small style="text-transform:uppercase; letter-spacing:0.08em; color:#d2d9e3;">Retrato principal</small>
+                    <strong>Presença visual que combina comigo</strong>
+                    <p>Gosto de trabalhar uma imagem mais intensa, mais artística e mais marcante logo no primeiro impacto.</p>
+                  </div>
+                </article>
+
+                <article class="stat-card reveal" data-mouse="14">
+                  <div class="stat-content">
+                    <small>Minha linguagem</small>
+                    <strong>Marca, movimento e profundidade</strong>
+                    <p>
+                      Eu gosto de interfaces que tenham presença e movimento, mas sem exagero e sem perder a elegância.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sobre">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">Sobre mim</div>
+              <h2>Minha identidade mistura assinatura visual, personalidade e acabamento premium.</h2>
+            </div>
+            <p>
+              Eu não gosto de apresentar meu trabalho de forma genérica. Prefiro criar uma experiência que já mostre
+              minha estética, minha forma de compor e o nível visual que eu entrego.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="section-panel reveal">
+              <div class="about-stack">
+                <div class="about-copy">
+                  <p>
+                    O lobo virou o eixo da minha narrativa visual: força, presença, recorte marcante e memória. A construção da página
+                    usa contraste entre preto profundo, azul petróleo, aço e laranja queimado para deixar tudo mais exclusivo.
+                  </p>
+                  <p>
+                    Eu também priorizo imagens que passem mais autoridade, melhor enquadramento e mais força de apresentação,
+                    porque isso muda completamente a percepção da marca.
+                  </p>
+                </div>
+                <div class="about-mini-grid">
+                  <div class="mini-tile">
+                    <strong>Direção</strong>
+                    <span>Meu foco é unir impacto visual, leitura forte e uma assinatura que seja fácil de lembrar.</span>
+                  </div>
+                  <div class="mini-tile">
+                    <strong>Acabamento</strong>
+                    <span>Eu valorizo textura, contraste, profundidade e detalhes que deixam a marca mais sofisticada.</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="section-panel reveal" data-mouse="16">
+              <div class="logo-stage" style="max-width: 100%; aspect-ratio: 4 / 5; border-radius: 24px;">
+                <img src="./marcos-palette-wolf.jpeg" alt="Conceito da paleta de cores com lobo">
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="identidade">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">Sistema visual</div>
+              <h2>Minha paleta reforça o metal, a noite e o calor da minha assinatura visual.</h2>
+            </div>
+            <p>
+              Eu trabalho com uma base escura e sofisticada, equilibrada por tons frios e um cobre mais quente para dar
+              presença, contraste e energia sem perder elegância.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <article class="section-panel reveal">
+              <div class="palette-grid" style="margin-top:0;">
+                <div class="palette-card">
+                  <div class="palette-color" style="background:#0A0C12"></div>
+                  <span>Black Void</span>
+                </div>
+                <div class="palette-card">
+                  <div class="palette-color" style="background:#023661"></div>
+                  <span>Deep Wolf Blue</span>
+                </div>
+                <div class="palette-card">
+                  <div class="palette-color" style="background:#3F3A42"></div>
+                  <span>Steel Shadow</span>
+                </div>
+                <div class="palette-card">
+                  <div class="palette-color" style="background:#76828E"></div>
+                  <span>Cold Silver</span>
+                </div>
+                <div class="palette-card">
+                  <div class="palette-color" style="background:#DB5227"></div>
+                  <span>Burnt Copper</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="section-panel reveal">
+              <div class="about-mini-grid" style="grid-template-columns:1fr; gap:14px;">
+                <div class="mini-tile">
+                  <strong>Aplicação principal</strong>
+                  <span>Eu uso preto e azul como base de profundidade, com cobre para brilho, foco e chamadas importantes.</span>
+                </div>
+                <div class="mini-tile">
+                  <strong>Clima visual</strong>
+                  <span>Meu clima visual é noturno, metálico, elegante e intenso na medida certa para ser memorável.</span>
+                </div>
+                <div class="mini-tile">
+                  <strong>Interação</strong>
+                  <span>Cursor, luz e parallax seguem essa mesma lógica para tudo continuar com a mesma linguagem.</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="servicos">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">Meus serviços</div>
+              <h2>Eu trabalho com soluções visuais pensadas para valor, clareza e presença de marca.</h2>
+            </div>
+            <p>
+              Para facilitar, deixei meus materiais organizados online. Aqui você consegue acessar minha pasta de serviços,
+              minha proposta comercial e a pasta com os documentos que uso para formalizar o trabalho.
+            </p>
+          </div>
+
+          <div class="plans-grid">
+            <article class="section-panel plan-card reveal">
+              <div>
+                <div class="gallery-kicker">Serviços online</div>
+                <h3>Apresentação dos meus serviços</h3>
+                <p>
+                  Aqui eu concentro as informações principais sobre o que eu faço, como apresento meu trabalho e
+                  como organizo minhas entregas para cada cliente.
+                </p>
+                <div class="plan-list">
+                  <span>Acesso online para abrir de qualquer lugar</span>
+                  <span>Material centralizado em pasta do Google Drive</span>
+                  <span>Ideal para consulta rápida e compartilhamento</span>
+                </div>
+              </div>
+              <a class="button button-primary interactive" href="https://drive.google.com/drive/folders/17nvqgNFpp-AXTd_6rL9b5jMFayLMlvg2?usp=drive_link" target="_blank" rel="noreferrer">Abrir serviços</a>
+            </article>
+
+            <article class="section-panel plan-card reveal">
+              <div>
+                <div class="gallery-kicker">Proposta comercial</div>
+                <h3>Alinhamento antes de começar</h3>
+                <p>
+                  Gosto de deixar tudo bem organizado desde o início. A proposta serve para apresentar meu formato de trabalho,
+                  o direcionamento do projeto e a forma como conduzo cada etapa.
+                </p>
+                <div class="plan-list">
+                  <span>Apresentação profissional do serviço</span>
+                  <span>Visão mais clara do que será desenvolvido</span>
+                  <span>Documento pronto para consulta online</span>
+                </div>
+              </div>
+              <a class="button button-secondary interactive" href="https://drive.google.com/drive/folders/1YBNezxsQHwayAEruUHnlWwmlSQv30A0u?usp=drive_link" target="_blank" rel="noreferrer">Abrir proposta</a>
+            </article>
+
+            <article class="section-panel plan-card reveal">
+              <div>
+                <div class="gallery-kicker">Formalização</div>
+                <h3>Contrato para trabalhar comigo</h3>
+                <p>
+                  Também deixo a parte de formalização organizada para transmitir segurança no processo.
+                  Assim, o cliente consegue entender melhor como gosto de conduzir o trabalho com clareza.
+                </p>
+                <div class="plan-list">
+                  <span>Documento disponível em pasta online</span>
+                  <span>Mais praticidade para acessar e compartilhar</span>
+                  <span>Processo com apresentação mais profissional</span>
+                </div>
+              </div>
+              <a class="button button-secondary interactive" href="https://drive.google.com/drive/folders/1YBNezxsQHwayAEruUHnlWwmlSQv30A0u?usp=drive_link" target="_blank" rel="noreferrer">Abrir contrato</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <div class="container">
+          <div class="section-head reveal">
+            <div>
+              <div class="eyebrow">Portfólio visual</div>
+              <h2>Essas imagens mostram a forma como eu penso marca, presença e atmosfera.</h2>
+            </div>
+            <p>
+              Aqui eu junto retrato, mockup, símbolo, aplicação e composição para apresentar meu trabalho com mais
+              personalidade, mais unidade e mais força visual.
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <article class="gallery-card large reveal interactive" data-mouse="24">
+              <div class="media">
+                <img src="./marcos-photo-neon-profile.jpeg" alt="Retrato de Marcos Trindade com fundo neon">
+              </div>
+              <div class="gallery-copy">
+                <div class="gallery-kicker">Retrato autoral</div>
+                <h3>Presença cinematográfica</h3>
+                <p>Gosto de usar retratos fortes para trazer personalidade e criar conexão logo no primeiro olhar.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card medium reveal interactive" data-mouse="20">
+              <div class="media">
+                <img src="./marcos-poster-minimal.jpeg" alt="Poster da marca MT com foto de Marcos">
+              </div>
+              <div class="gallery-copy">
+                <div class="gallery-kicker">Marca MT</div>
+                <h3>Poster minimalista</h3>
+                <p>Essa peça traduz bem meu lado mais gráfico e direto, com a marca ocupando o espaço certo.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card medium reveal interactive" data-mouse="20">
+              <div class="media">
+                <img src="./marcos-tablet-mockup.jpeg" alt="Mockup de tablet com identidade Marcos Trindade">
+              </div>
+              <div class="gallery-copy">
+                <div class="gallery-kicker">Mockup digital</div>
+                <h3>Apresentação premium</h3>
+                <p>Eu gosto de mostrar a marca aplicada em contexto real para reforçar valor e percepção profissional.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card wide reveal interactive" data-mouse="16">
+              <div class="media">
+                <img src="./marcos-logo-keychain.jpeg" alt="Aplicação da logomarca em caderno e chaveiro">
+              </div>
+              <div class="gallery-copy">
+                <div class="gallery-kicker">Aplicação física</div>
+                <h3>Marca aplicada em material</h3>
+                <p>A textura e o material ajudam a mostrar uma leitura mais luxuosa e mais sólida da identidade.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card wide reveal interactive" data-mouse="16">
+              <div class="media">
+                <img src="./marcos-logo-metal-icon.jpeg" alt="Símbolo metálico da marca Marcos Trindade">
+              </div>
+              <div class="gallery-copy">
+                <div class="gallery-kicker">Símbolo</div>
+                <h3>Versão metálica hero</h3>
+                <p>Esse símbolo concentra exatamente o tipo de força e acabamento que eu quero transmitir na minha marca.</p>
+              </div>
+            </article>
+
+            <article class="gallery-card wide reveal interactive" data-mouse="16">
+              <div class="media">
+                <img src="./marcos-logo-metal-name.jpeg" alt="Logomarca completa Marcos Trindade designer">
+              </div>
+              <div class="gallery-copy">
+                <div class="gallery-kicker">Assinatura completa</div>
+                <h3>Logo com naming</h3>
+                <p>Essa assinatura fecha a vitrine com mais consistência e reforça o branding de forma clara.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="container">
+          <div class="contact-grid">
+            <article class="contact-panel reveal">
+              <div class="eyebrow">Vamos trabalhar</div>
+              <h2>Se você quer uma identidade forte, esse é o tipo de resultado que eu entrego.</h2>
+              <p style="margin-top:18px; max-width:58ch;">
+                Aqui você pode acessar minha proposta, meu contrato e a pasta com meus serviços online. Assim fica fácil
+                abrir tudo de qualquer lugar, sem depender só deste computador.
+              </p>
+              <div class="contact-actions">
+                <a class="button button-primary interactive" href="https://drive.google.com/drive/folders/17nvqgNFpp-AXTd_6rL9b5jMFayLMlvg2?usp=drive_link" target="_blank" rel="noreferrer">Abrir meus serviços</a>
+                <a class="button button-secondary interactive" href="https://drive.google.com/drive/folders/1YBNezxsQHwayAEruUHnlWwmlSQv30A0u?usp=drive_link" target="_blank" rel="noreferrer">Abrir proposta e contrato</a>
+              </div>
+            </article>
+
+            <article class="contact-panel reveal">
+              <div class="contact-list">
+                <div class="contact-item">
+                  <strong>Meus serviços online</strong>
+                  <p><a href="https://drive.google.com/drive/folders/17nvqgNFpp-AXTd_6rL9b5jMFayLMlvg2?usp=drive_link" target="_blank" rel="noreferrer">Acessar pasta de serviços no Google Drive</a></p>
+                </div>
+                <div class="contact-item">
+                  <strong>Proposta e contrato</strong>
+                  <p><a href="https://drive.google.com/drive/folders/1YBNezxsQHwayAEruUHnlWwmlSQv30A0u?usp=drive_link" target="_blank" rel="noreferrer">Abrir pasta com proposta e contrato</a></p>
+                </div>
+                <div class="contact-item">
+                  <strong>Contato</strong>
+                  <p><a href="https://instagram.com/marcos_trind21" target="_blank" rel="noreferrer">@marcos_trind21</a><br><a href="https://wa.me/5598970203689" target="_blank" rel="noreferrer">+55 98 97020-3689</a></p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <footer class="footer-card reveal">
+            <strong>Marcos Trindade</strong>
+            <span>Designer visual, branding e direção criativa.</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const revealElements = document.querySelectorAll(".reveal");
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    const progressBar = document.getElementById("progressBar");
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + "%";
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (event) => {
+        const target = document.querySelector(anchor.getAttribute("href"));
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    const dot = document.getElementById("cursorDot");
+    const ring = document.getElementById("cursorRing");
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener("mousemove", (event) => {
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      dot.style.left = mouseX + "px";
+      dot.style.top = mouseY + "px";
+    });
+
+    const animateRing = () => {
+      ringX += (mouseX - ringX) * 0.14;
+      ringY += (mouseY - ringY) * 0.14;
+      ring.style.left = ringX + "px";
+      ring.style.top = ringY + "px";
+      requestAnimationFrame(animateRing);
+    };
+
+    animateRing();
+
+    document.querySelectorAll(".interactive, a, button").forEach((element) => {
+      element.addEventListener("mouseenter", () => {
+        dot.classList.add("active");
+        ring.classList.add("active");
+      });
+
+      element.addEventListener("mouseleave", () => {
+        dot.classList.remove("active");
+        ring.classList.remove("active");
+      });
+    });
+
+    const mouseElements = document.querySelectorAll("[data-mouse]");
+
+    window.addEventListener("mousemove", (event) => {
+      const x = (event.clientX / window.innerWidth) - 0.5;
+      const y = (event.clientY / window.innerHeight) - 0.5;
+
+      mouseElements.forEach((element) => {
+        const depth = Number(element.dataset.mouse || 12);
+        const tx = x * depth;
+        const ty = y * depth;
+        element.style.transform = "translate3d(" + tx + "px, " + ty + "px, 0)";
+      });
+    });
+  </script>
+</body>
+</html>

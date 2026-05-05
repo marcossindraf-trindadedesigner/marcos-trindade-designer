@@ -1,0 +1,25 @@
+1. Abra o arquivo:
+   C:\Users\DELL\Documents\Codex\2026-04-24\files-mentioned-by-the-user-whatsapp\notas_numeradas.html
+
+2. Clique em "Imprimir / Salvar em PDF".
+
+3. Na impressao:
+   - Papel: tamanho personalizado / bloco
+   - Medida sugerida: 100 mm x 142 mm
+   - Margens: nenhuma
+   - Escala: 100%
+   - Cabecalhos e rodapes: desativados
+   - Plano de fundo / graficos de fundo: ativados
+
+4. Resultado:
+   - 2.000 paginas no total
+   - 001 EMPRESA
+   - 001 CLIENTE
+   - 002 EMPRESA
+   - 002 CLIENTE
+   - ...
+   - 1000 EMPRESA
+   - 1000 CLIENTE
+
+Observacao:
+Se quiser, eu tambem posso ajustar a medida exata do bloco em milimetros para bater com o tamanho real da sua grafica.
